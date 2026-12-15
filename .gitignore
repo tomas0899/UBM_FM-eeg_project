@@ -1,0 +1,71 @@
+# ---- Data: never commit. Patient data must stay on KCL infrastructure ----
+data/
+# exception: the source subpackage eegfm.data (code only, no data files)
+!src/eegfm/data/
+derivatives/
+embeddings/
+*.mat
+*.edf
+*.bdf
+*.fif
+*.set
+*.fdt
+*.vhdr
+*.vmrk
+*.nwb
+*.h5
+*.hdf5
+*.npy
+*.npz
+*.parquet
+*.feather
+*.zarr/
+*.xlsx
+*.xls
+*.csv
+*.tsv
+
+# ---- Model weights and caches ----
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+hf_cache/
+.cache/
+
+# ---- Run outputs ----
+outputs/
+multirun/
+figures/
+wandb/
+mlruns/
+lightning_logs/
+*.log
+
+# ---- Notebooks: we commit `# %%` .py files only; .ipynb may hold patient traces in outputs ----
+*.ipynb
+.ipynb_checkpoints/
+
+# ---- Secrets and machine-local config ----
+.env
+.env.*
+!.env.example
+CLAUDE.local.md
+.claude/settings.local.json
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# ---- Editors / OS ----
+.vscode/
+.idea/
+.DS_Store

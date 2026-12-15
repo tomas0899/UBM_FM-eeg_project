@@ -1,0 +1,11 @@
+defaults:
+  - paths: glados
+  - _self_
+
+seed: 0
+
+hydra:
+  run:
+    dir: outputs/${now:%Y-%m-%d}/${now:%H-%M-%S}
+  sweep:
+    dir: outputs/multirun/${now:%Y-%m-%d}/${now:%H-%M-%S}

@@ -1,0 +1,35 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "Read(**/*.mat)",
+      "Read(**/*.edf)",
+      "Read(**/*.bdf)",
+      "Read(**/*.fif)",
+      "Read(**/*.xlsx)",
+      "Read(**/*.xls)",
+      "Bash(git push --force *)",
+      "Bash(git push -f *)",
+      "Bash(git push * --force *)",
+      "Bash(git push * -f *)",
+      "Bash(git push * --force)",
+      "Bash(git push * -f)",
+      "Bash(rm -rf *)"
+    ],
+    "ask": [
+      "Bash(git push *)",
+      "Bash(pip install *)",
+      "Bash(micromamba create *)",
+      "Bash(micromamba install *)",
+      "Bash(micromamba remove *)"
+    ],
+    "allow": [
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(pytest *)",
+      "Bash(ruff *)"
+    ]
+  }
+}
