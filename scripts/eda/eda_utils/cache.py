@@ -1,4 +1,4 @@
-"""Compute-once tables and JSON summaries, stored in derivatives/ (never in the repo)."""
+"""Compute-once tables and JSON summaries, stored in derivatives/ (gitignored)."""
 
 from __future__ import annotations
 

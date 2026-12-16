@@ -9,6 +9,7 @@ from typing import Any
 import yaml
 
 EDA_DIR = Path(__file__).resolve().parent.parent  # scripts/eda/
+REPO_ROOT = EDA_DIR.parent.parent  # relative paths in the config are resolved from here
 DEFAULT_CONFIG = EDA_DIR / "eda_paths.yaml"
 LOCAL_CONFIG = EDA_DIR / "eda_paths.local.yaml"  # gitignored, overrides any key
 
@@ -24,6 +25,12 @@ def _deep_merge(base: dict, override: dict) -> dict:
     return out
 
 
+def _resolve(path: str) -> Path:
+    """Expand `~` and resolve a relative path against the repo root (not the working directory)."""
+    p = Path(path).expanduser()
+    return (p if p.is_absolute() else REPO_ROOT / p).resolve()
+
+
 def load_config(path: Path | str | None = None, check_exists: bool = True) -> dict[str, Any]:
     """Load the EDA config, apply the local override and resolve all paths.
 
@@ -36,8 +43,8 @@ def load_config(path: Path | str | None = None, check_exists: bool = True) -> di
     if path is None and LOCAL_CONFIG.exists():
         cfg = _deep_merge(cfg, yaml.safe_load(LOCAL_CONFIG.read_text()) or {})
 
-    raw_root = Path(cfg["raw_root"]).expanduser().resolve()
-    deriv_root = Path(cfg["derivatives_root"]).expanduser().resolve()
+    raw_root = _resolve(cfg["raw_root"])
+    deriv_root = _resolve(cfg["derivatives_root"])
     paths: dict[str, Path] = {"raw_root": raw_root, "derivatives_root": deriv_root}
     for name, ds in cfg["datasets"].items():
         paths[name] = raw_root / ds["dir"]

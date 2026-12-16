@@ -20,7 +20,7 @@ Implementation notes (added during build):
 Before any preprocessing/harmonisation for seizure forecasting, we need to understand each raw source, from
 "what is in this file?" to "is this dataset usable for forecasting?". Deliverable: learning-style Jupyter
 notebooks in `scripts/eda/`, backed by a cached helper package, with all outputs in
-`~/RA_2026/dom_FM-EEG/derivatives/eda/<dataset>/`. Part A (single patient) -> checkpoint -> Part B (dataset level).
+`derivatives/eda/<dataset>/` (inside the repo, gitignored). Part A (single patient) -> checkpoint -> Part B (dataset level).
 
 Decisions confirmed by the user:
 - **SUBER privacy**: I execute notebooks 04/08 but read only aggregate outputs (counts, hours, %, fs stats,
@@ -98,7 +98,7 @@ Notebooks run with cwd = `scripts/eda/`, so `import eda_utils` works without ins
 `eda_paths.yaml` (sketch):
 ```yaml
 raw_root: ~/RA_2026/dom_FM-EEG/raw            # only line to change for RDS (or override in eda_paths.local.yaml)
-derivatives_root: ~/RA_2026/dom_FM-EEG/derivatives/eda
+derivatives_root: derivatives/eda              # relative to the repo root
 datasets:
   seizeit2: {dir: Seizel2, default_patient: sub-002}
   chbmit:   {dir: chb-mit_EEG_data/chbmit, default_patient: chb01}
@@ -145,7 +145,7 @@ yes, SeizeIT2 no, SUBER to verify); QC at scale on seeded random windows (heatma
 
 ## Privacy and git hygiene
 - Raw is read-only: only `read_raw_edf(preload=False)`, `loadmat`, `read_excel`, `os.scandir`. No writes under raw_root.
-- Outputs only to `derivatives/eda/...` (outside the repo).
+- Outputs only to `derivatives/eda/...` (repo root, gitignored by `derivatives/`).
 - `.gitignore` additions: `!scripts/eda/*.ipynb`, `scripts/eda/eda_paths.local.yaml`, and under `scripts/eda/`:
   `*.png *.jpg *.svg *.pdf *.html *.json *.parquet *.csv *.pkl *.npy`; `.ipynb_checkpoints/` (already).
 - `nbstripout --install --attributes .gitattributes` (repo-local filter; `.gitattributes` committed by you).

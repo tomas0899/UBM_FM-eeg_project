@@ -1,9 +1,10 @@
 # EDA configuration. Paths + parameters. Loaded by eda_utils.config.load_config().
-# To move to the RDS later, change only raw_root (and derivatives_root if outputs move too), ideally in the
+# Relative paths are resolved from the repo root. To move to the RDS later, change only raw_root (and
+# derivatives_root if outputs move too), ideally in the
 # gitignored eda_paths.local.yaml, which overrides any key of this file.
 
 raw_root: ~/RA_2026/dom_FM-EEG/raw
-derivatives_root: ~/RA_2026/dom_FM-EEG/derivatives/eda
+derivatives_root: derivatives/eda       # relative = from the repo root (gitignored)
 
 datasets:
   seizeit2:
