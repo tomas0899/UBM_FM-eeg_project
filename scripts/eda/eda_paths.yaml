@@ -1,0 +1,47 @@
+# EDA configuration. Paths + parameters. Loaded by eda_utils.config.load_config().
+# To move to the RDS later, change only raw_root (and derivatives_root if outputs move too), ideally in the
+# gitignored eda_paths.local.yaml, which overrides any key of this file.
+
+raw_root: ~/RA_2026/dom_FM-EEG/raw
+derivatives_root: ~/RA_2026/dom_FM-EEG/derivatives/eda
+
+datasets:
+  seizeit2:
+    dir: Seizel2                      # folder name on disk (sic)
+    default_patient: sub-002          # 12 runs, ~99 h, 15 seizures, 0.4 GB
+  chbmit:
+    dir: chb-mit_EEG_data/chbmit
+    default_patient: chb01            # 42 files, ~41 h, 7 seizures, constant montage
+  siena:
+    dir: siena-scalp-eeg
+    default_patient: PN00             # 5 files, ~3 h, 5 seizures
+    onset_preference: electric        # when a list gives both clinical and electric onset
+  suber:
+    dir: SUBER_anon
+    default_patient: auto             # auto = smallest folder with >= 2 labelled seizures (IDs never committed)
+    excel_seizure_sheet: sqEEG
+    excel_diary_sheet: diary
+    display_seizure_duration_s: 60    # SUBER has onsets only; shading width used in plots, never in labels
+    diary_match_tolerance_min: 60     # diary entry matches a labelled seizure if within this window
+    stub_file_bytes: 100000           # .mat files smaller than this are reported as stubs
+
+forecasting:
+  preictal_min: 30                    # pre-ictal window length before the gap
+  gap_s: 60                           # excluded gap between pre-ictal end and seizure onset
+  postictal_h: 4                      # excluded after each seizure offset (onset if offset unknown)
+  lead_min_seizure_free_h: 4          # a seizure is "lead" if preceded by >= this many seizure-free hours
+  min_lead_seizures: 3                # Part B feasibility threshold
+
+qc:
+  flat_window_s: 1.0                  # window for flat-segment detection
+  flat_std_uv: 0.5                    # window std below this (µV) counts as flat
+  clip_tol: 0.999                     # |x| >= clip_tol * physical max counts as clipped
+  n_windows_per_patient: 200          # Part B random-window QC
+  window_s: 10
+
+plots:
+  seizure_color: "#d62728"
+  seizure_alpha: 0.25
+  dpi: 120
+
+seed: 0

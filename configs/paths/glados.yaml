@@ -1,5 +1,4 @@
 # Values come from .env, never hard-coded.
 rds_root: ${oc.env:EEGFM_RDS_ROOT}
-bids_root: ${oc.env:EEGFM_BIDS_ROOT}
 derivatives_root: ${oc.env:EEGFM_DERIVATIVES_ROOT}
 hf_home: ${oc.env:HF_HOME}

@@ -27,6 +27,8 @@ UBM details the code relies on: @docs/ubm_notes.md
 - `src/eegfm/`: package. Pipeline: data reader -> montage -> windows -> encoder -> embedding cache -> probe -> eval.
   Each stage is chosen by name from config; UBM size, revision and position variant are set in `configs/encoder/`.
 - `scripts/`: Hydra entry points. `notebooks/`: `# %%` cell scripts for VS Code (no .ipynb in git).
+  Exception: `scripts/eda/*.ipynb` (raw-data EDA, kernel `ubm`) are committed with outputs stripped
+  by nbstripout; their outputs go to `derivatives/eda/`. See `scripts/eda/PLAN.md`.
 - `tests/`: pytest, synthetic data only. `outputs/`: Hydra runs, gitignored.
 
 ## Commands

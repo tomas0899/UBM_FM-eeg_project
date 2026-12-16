@@ -45,6 +45,21 @@ lightning_logs/
 # ---- Notebooks: we commit `# %%` .py files only; .ipynb may hold patient traces in outputs ----
 *.ipynb
 .ipynb_checkpoints/
+# exception: EDA notebooks are committed, outputs stripped by nbstripout (see .gitattributes)
+!scripts/eda/*.ipynb
+
+# ---- EDA: code, config and PLAN.md only; every output goes to derivatives/ outside the repo ----
+scripts/eda/eda_paths.local.yaml
+scripts/eda/**/*.png
+scripts/eda/**/*.jpg
+scripts/eda/**/*.svg
+scripts/eda/**/*.pdf
+scripts/eda/**/*.html
+scripts/eda/**/*.json
+scripts/eda/**/*.parquet
+scripts/eda/**/*.csv
+scripts/eda/**/*.pkl
+scripts/eda/**/*.npy
 
 # ---- Secrets and machine-local config ----
 .env

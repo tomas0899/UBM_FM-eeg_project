@@ -26,7 +26,8 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest", "ruff"]
+# nbconvert/papermill execute the EDA notebooks headless; nbstripout strips notebook outputs on commit
+dev = ["pytest", "ruff", "nbconvert", "papermill", "nbstripout"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
