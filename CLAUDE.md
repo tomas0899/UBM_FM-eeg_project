@@ -50,3 +50,12 @@ UBM details the code relies on: @docs/ubm_notes.md
 - SUBER `.mat` format (matrix name, units, v7.3 or not, float32/64): to verify on one file.
 - Pinned HF revisions for `tiny` and `base`: to record after first download.
 - Fixed processing chunk length across datasets (proposal: 1 h).
+
+@STATUS.md
+
+## Checkpoint protocol
+- STATUS.md is the source of truth for where we are. Read it at session start.
+- Only edit STATUS.md for progress. Do not edit CLAUDE.md unless I ask.
+- Never mark a stage DONE without outputs on disk to back it.
+- No emojis in STATUS.md, docs or commit messages.
+- At the end of a work block, suggest running /checkpoint.
